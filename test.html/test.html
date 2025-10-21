@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心理小测试</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      max-width: 400px;
+      text-align: center;
+      animation: fadeIn 0.5s;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    button {
+      background: #ff7eb3;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff5585;
+    }
+    .option {
+      display: block;
+      background: #f6f6f6;
+      border-radius: 15px;
+      padding: 10px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #ffe1ec;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="app">
+    <h1>心理小测试</h1>
+    <p>通过5个简单问题，了解你的内心类型</p>
+    <button onclick="startTest()">开始测试</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "你更喜欢哪种场景？",
+        options: [
+          { text: "热闹的聚会", score: 2 },
+          { text: "安静的独处", score: 0 }
+        ]
+      },
+      {
+        q: "遇到困难时你通常：",
+        options: [
+          { text: "找人倾诉", score: 2 },
+          { text: "自己思考解决", score: 0 }
+        ]
+      },
+      {
+        q: "你做决定时更倾向于：",
+        options: [
+          { text: "跟随直觉", score: 1 },
+          { text: "理性分析", score: 0 }
+        ]
+      },
+      {
+        q: "你更容易被哪种电影感动？",
+        options: [
+          { text: "温情感人片", score: 1 },
+          { text: "逻辑悬疑片", score: 0 }
+        ]
+      },
+      {
+        q: "你喜欢的工作环境是：",
+        options: [
+          { text: "活跃自由", score: 2 },
+          { text: "安静有秩序", score: 0 }
+        ]
+      }
+    ];
+
+    let current = 0;
+    let totalScore = 0;
+
+    function startTest() {
+      current = 0;
+      totalScore = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const app = document.getElementById("app");
+      const q = questions[current];
+      app.innerHTML = `
+        <h2>问题 ${current + 1}/${questions.length}</h2>
+        <p>${q.q}</p>
+        ${q.options.map((o, i) =>
+          `<div class='option' onclick='chooseOption(${o.score})'>${o.text}</div>`
+        ).join("")}
+      `;
+    }
+
+    function chooseOption(score) {
+      totalScore += score;
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const app = document.getElementById("app");
+      let type = "";
+      if (totalScore >= 7) type = "外向活泼型 🌞";
+      else if (totalScore >= 3) type = "平衡温和型 🌤️";
+      else type = "理性内敛型 🌙";
+
+      app.innerHTML = `
+        <h2>测试结果</h2>
+        <p>你的类型是：<strong>${type}</strong></p>
+        <p>总分：${totalScore}</p>
+        <button onclick='startTest()'>再测一次</button>
+      `;
+    }
+  </script>
+</body>
+</html>
